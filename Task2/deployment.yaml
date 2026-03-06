@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scaletestapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scaletestapp
+  template:
+    metadata:
+      labels:
+        app: scaletestapp
+    spec:
+      containers:
+        - name: app
+          # Используем образ из условия задания
+          image: ghcr.io/yandex-practicum/scaletestapp:latest
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            limits:
+              memory: "30Mi"  # Лимит памяти строго по заданию
+            requests:
+              memory: "20Mi"  # Request для гарантированного запуска

@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: scaletestapp-monitor
+  namespace: monitoring
+  labels:
+    release: prometheus  # Эта метка должна совпадать с селектором в сервисе Prometheus
+spec:
+  selector:
+    matchLabels:
+      app: scaletestapp  # Выбираем поды по метке, которую мы задали в Deployment
+  namespaceSelector:
+    matchNames:
+      - default  # Указываем, в каком namespace искать поды
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

@@ -1,0 +1,46 @@
+# Сущность "Клиент"
+type Client {
+  id: ID!
+  name: String!
+  age: Int
+  documents: [Document!]!
+  relatives: [Relative!]!
+}
+
+# Сущность "Документ"
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: String
+  expiryDate: String
+}
+
+# Сущность "Родственник"
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int
+}
+
+# Точка входа для запросов (Query)
+type Query {
+  """
+  Получить информацию о клиенте по ID.
+  Возвращает объект Client или null, если клиент не найден.
+  """
+  client(id: ID!): Client
+
+  """
+  Получить список документов клиента по ID клиента.
+  Возвращает список документов или пустой список, если документов нет.
+  """
+  documentsByClientId(clientId: ID!): [Document!]!
+
+  """
+  Получить информацию о родственниках клиента по ID клиента.
+  Возвращает список родственников или пустой список, если родственников нет.
+  """
+  relativesByClientId(clientId: ID!): [Relative!]!
+}
